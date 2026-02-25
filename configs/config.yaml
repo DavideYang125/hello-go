@@ -1,0 +1,28 @@
+# 应用配置文件
+# 类似 .NET 的 appsettings.json
+
+server:
+  port: 8080
+  mode: debug  # debug, release, test
+
+# 任务服务配置
+task_service:
+  max_workers: 5      # 最大并发任务数（类似 .NET 线程池大小）
+  shutdown_timeout: 5s # 优雅关闭超时时间
+
+# 任务类型配置（执行时间）
+task_types:
+  quick: 2s   # 快速任务：2秒
+  normal: 5s  # 普通任务：5秒
+  heavy: 10s  # 重量级任务：10秒
+
+database:
+  host: localhost
+  port: 3306
+  database: hello_go
+  username: root
+  password: ""
+
+log:
+  level: info  # debug, info, warn, error
+  format: json  # json, text
